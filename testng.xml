@@ -6,12 +6,22 @@
     </listeners>
 
     <test name="Books API Tests">
+        <groups>
+            <run>
+                <exclude name="known-issue"/>
+            </run>
+        </groups>
         <classes>
             <class name="com.bookstore.tests.BooksApiTest"/>
         </classes>
     </test>
 
     <test name="Authors API Tests">
+        <groups>
+            <run>
+                <exclude name="known-issue"/>
+            </run>
+        </groups>
         <classes>
             <class name="com.bookstore.tests.AuthorsApiTest"/>
         </classes>

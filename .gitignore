@@ -45,6 +45,7 @@ logs/
 test-output/
 allure-results/
 allure-report/
+.allure/
 
 # Temporary files
 *.tmp

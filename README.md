@@ -70,7 +70,8 @@ api_automation_docker/
 ├── Dockerfile                            # Docker container definition
 ├── .dockerignore                         # Docker ignore file
 ├── .github/workflows/ci.yml              # GitHub Actions CI/CD pipeline
-├── testng.xml                            # TestNG suite configuration
+├── testng.xml                            # Main TestNG suite
+├── testng-known-issues.xml               # Tests that document known API bugs
 ├── pom.xml                               # Maven dependencies
 ├── .gitignore                            # Git ignore file
 └── README.md                             # This file
@@ -292,9 +293,9 @@ mvn test
 - Data structure integrity validation
 
 **Total Test Cases:**
-- Books API: 20 test cases
-- Authors API: 22 test cases
-- **Total: 42 comprehensive test cases**
+- Books API: 26 test cases
+- Authors API: 25 test cases
+- **Total: 51 test cases** (32 in the main suite, 19 in the known-issues suite)
 
 ## Known API Issues and Expected Test Failures
 
@@ -337,40 +338,27 @@ Despite these expected failures, **these test cases demonstrate important testin
 4. **Quality Standards** - Demonstrates understanding of API best practices
 5. **Future-Proof** - If FakeRestAPI fixes validation, tests will immediately pass
 
-### Test Results Interpretation
+### How the Suites Are Split
 
-When you run the test suite:
+The 19 tests carry the TestNG group `known-issue` and run in their own suite, so a failure in the main suite always means something new broke.
+
+| Suite | File | Tests | In CI |
+|-------|------|-------|-------|
+| Main | `testng.xml` | 32 | A failure fails the build |
+| Known issues | `testng-known-issues.xml` | 19 | Expected to fail, never fails the build |
+
 ```bash
-mvn test
+# Main suite
+mvn clean test
+
+# Known API issues
+mvn clean test -Dsuite.file=testng-known-issues.xml
+
+# Known API issues in Docker
+docker run --rm -e SUITE_FILE=testng-known-issues.xml bookstore-api-tests
 ```
 
-**Expected Output:**
-- Total Tests: 51
-- Passing Tests: 32 (all happy path scenarios)
-- Failing Tests: 19 (validation tests exposing API bugs)
-- Success Rate: 63%
-
-**This is normal and expected behavior.** The failing tests are correctly identifying API bugs.
-
-### Verification
-
-You can verify that the test framework is working correctly by:
-
-1. **Checking Passing Tests** - All happy path tests pass (GET, POST, PUT, DELETE with valid data)
-2. **Reviewing Failure Messages** - Failed tests show clear expected vs actual status codes
-3. **Examining Test Logs** - Detailed request/response logs in `target/surefire-reports/`
-4. **Allure Reports** - Visual representation of test results at https://iskndkr.github.io/api_automation_docker/
-
-### For Production APIs
-
-If you adapt this framework for a production API with proper validation:
-- All 51 tests should pass
-- The framework correctly validates both success and error scenarios
-- No code changes needed - just point to a properly implemented API
-
-### Summary
-
-The test failures are **intentional and demonstrate thorough testing practices**. They expose real bugs in the FakeRestAPI's lack of validation. This framework is production-ready and follows industry best practices for API testing.
+If the API starts validating its input, move the fixed tests back to the main suite by removing the group from their `@Test` annotation.
 
 ## CI/CD Integration
 
@@ -384,11 +372,13 @@ The project uses GitHub Actions for continuous integration and delivery. The wor
 
 1. **Checkout** - Clone repository
 2. **Build Docker Image** - Create test container
-3. **Run Tests in Docker** - Execute test suite in isolated environment
+3. **Run Tests in Docker** - Execute the main suite; a failing test fails the build
 4. **Generate Allure Report** - Create interactive HTML reports
 5. **Publish Reports** - Deploy reports to GitHub Pages
 6. **Archive Artifacts** - Store test results for 30 days
 7. **Cleanup** - Remove old Docker images
+
+A separate job runs the known-issues suite and stores its report as an artifact.
 
 ### Pipeline Features
 - Automated test execution on code changes

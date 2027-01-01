@@ -23,7 +23,7 @@ public class AuthorsApiTest {
 
     private AuthorsApiClient authorsApiClient;
 
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void setUp() {
         authorsApiClient = new AuthorsApiClient();
         log.info("Authors API Client initialized with base URL: {}", authorsApiClient.getBaseUrl());
@@ -207,7 +207,7 @@ public class AuthorsApiTest {
         log.info("Tested with zero ID: {}, Status Code: {}", zeroId, response.getStatusCode());
     }
 
-    @Test(priority = 9, description = "Verify creating author with empty first name")
+    @Test(priority = 9, description = "Verify creating author with empty first name", groups = "known-issue")
     @Story("Create Author")
     @Severity(SeverityLevel.NORMAL)
     @Description("Test to verify POST /api/v1/Authors with empty first name should return 400")
@@ -225,7 +225,7 @@ public class AuthorsApiTest {
         log.info("Tested creating author with empty first name. Expected: 400, Actual: {}", response.getStatusCode());
     }
 
-    @Test(priority = 10, description = "Verify creating author with null last name")
+    @Test(priority = 10, description = "Verify creating author with null last name", groups = "known-issue")
     @Story("Create Author")
     @Severity(SeverityLevel.NORMAL)
     @Description("Test to verify POST /api/v1/Authors with null last name should return 400")
@@ -243,7 +243,7 @@ public class AuthorsApiTest {
         log.info("Tested creating author with null last name. Expected: 400, Actual: {}", response.getStatusCode());
     }
 
-    @Test(priority = 11, description = "Verify creating author with negative book ID")
+    @Test(priority = 11, description = "Verify creating author with negative book ID", groups = "known-issue")
     @Story("Create Author")
     @Severity(SeverityLevel.NORMAL)
     @Description("Test to verify POST /api/v1/Authors with negative book ID should return 400")
@@ -313,7 +313,7 @@ public class AuthorsApiTest {
         log.info("Tested creating author with special characters in name, Status Code: {}", response.getStatusCode());
     }
 
-    @Test(priority = 15, description = "Verify updating non-existent author")
+    @Test(priority = 15, description = "Verify updating non-existent author", groups = "known-issue")
     @Story("Update Author")
     @Severity(SeverityLevel.NORMAL)
     @Description("Test to verify PUT /api/v1/Authors/{id} with non-existent ID should return 404")
@@ -331,7 +331,7 @@ public class AuthorsApiTest {
         log.info("Tested updating non-existent author ID: {}. Expected: 404, Actual: {}", nonExistentId, response.getStatusCode());
     }
 
-    @Test(priority = 16, description = "Verify updating author with mismatched ID")
+    @Test(priority = 16, description = "Verify updating author with mismatched ID", groups = "known-issue")
     @Story("Update Author")
     @Severity(SeverityLevel.NORMAL)
     @Description("Test to verify PUT /api/v1/Authors/{id} when path ID doesn't match body ID should return 400")
@@ -351,7 +351,7 @@ public class AuthorsApiTest {
                 pathId, bodyId, response.getStatusCode());
     }
 
-    @Test(priority = 17, description = "Verify deleting non-existent author")
+    @Test(priority = 17, description = "Verify deleting non-existent author", groups = "known-issue")
     @Story("Delete Author")
     @Severity(SeverityLevel.NORMAL)
     @Description("Test to verify DELETE /api/v1/Authors/{id} with non-existent ID should return 404")
@@ -368,7 +368,7 @@ public class AuthorsApiTest {
         log.info("Tested deleting non-existent author ID: {}. Expected: 404, Actual: {}", nonExistentId, response.getStatusCode());
     }
 
-    @Test(priority = 18, description = "Verify deleting author with negative ID")
+    @Test(priority = 18, description = "Verify deleting author with negative ID", groups = "known-issue")
     @Story("Delete Author")
     @Severity(SeverityLevel.NORMAL)
     @Description("Test to verify DELETE /api/v1/Authors/{id} with negative ID should return 404")
@@ -399,7 +399,7 @@ public class AuthorsApiTest {
         log.info("Response time for getting all authors: {} ms", response.time());
     }
 
-    @Test(priority = 20, description = "Verify creating author with null first name")
+    @Test(priority = 20, description = "Verify creating author with null first name", groups = "known-issue")
     @Story("Create Author")
     @Severity(SeverityLevel.NORMAL)
     @Description("Test to verify POST /api/v1/Authors with null first name (field omitted from JSON) should return 400")
@@ -418,7 +418,7 @@ public class AuthorsApiTest {
         log.info("Tested creating author with null/missing firstName field. Expected: 400, Actual: {}", response.getStatusCode());
     }
 
-    @Test(priority = 21, description = "Verify creating author with empty string last name")
+    @Test(priority = 21, description = "Verify creating author with empty string last name", groups = "known-issue")
     @Story("Create Author")
     @Severity(SeverityLevel.NORMAL)
     @Description("Test to verify POST /api/v1/Authors with empty string last name should return 400")
@@ -436,7 +436,7 @@ public class AuthorsApiTest {
         log.info("Tested creating author with empty string lastName. Expected: 400, Actual: {}", response.getStatusCode());
     }
 
-    @Test(priority = 22, description = "Verify creating author with zero book ID")
+    @Test(priority = 22, description = "Verify creating author with zero book ID", groups = "known-issue")
     @Story("Create Author")
     @Severity(SeverityLevel.NORMAL)
     @Description("Test to verify POST /api/v1/Authors with zero idBook should return 400")
@@ -454,7 +454,7 @@ public class AuthorsApiTest {
         log.info("Tested creating author with zero idBook. Expected: 400, Actual: {}", response.getStatusCode());
     }
 
-    @Test(priority = 23, description = "Verify creating author with duplicate ID")
+    @Test(priority = 23, description = "Verify creating author with duplicate ID", groups = "known-issue")
     @Story("Create Author")
     @Severity(SeverityLevel.NORMAL)
     @Description("Test to verify POST /api/v1/Authors with duplicate ID should return 409 or 400")

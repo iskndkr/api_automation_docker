@@ -15,6 +15,7 @@ COPY . .
 ENV BASE_URL=https://fakerestapi.azurewebsites.net
 ENV API_VERSION=/api/v1
 ENV LOG_LEVEL=INFO
+ENV SUITE_FILE=testng.xml
 
 # Create logs directory
 RUN mkdir -p logs
@@ -23,7 +24,7 @@ RUN mkdir -p logs
 EXPOSE 8080
 
 # Default command: Run tests and generate Allure report
-CMD ["sh", "-c", "mvn clean test -Dbase.url=${BASE_URL} -Dapi.version=${API_VERSION} -Dlog.level=${LOG_LEVEL} && mvn allure:report"]
+CMD ["sh", "-c", "mvn clean test -Dsuite.file=${SUITE_FILE} -Dbase.url=${BASE_URL} -Dapi.version=${API_VERSION} -Dlog.level=${LOG_LEVEL} && mvn allure:report"]
 
 # Alternative commands that can be used:
 # To only run tests: docker run <image> mvn clean test

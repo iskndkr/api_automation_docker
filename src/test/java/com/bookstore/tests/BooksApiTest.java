@@ -23,7 +23,7 @@ public class BooksApiTest {
 
     private BooksApiClient booksApiClient;
 
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void setUp() {
         booksApiClient = new BooksApiClient();
         log.info("Books API Client initialized with base URL: {}", booksApiClient.getBaseUrl());
@@ -205,7 +205,7 @@ public class BooksApiTest {
         log.info("Tested with zero ID: {}, Status Code: {}", zeroId, response.getStatusCode());
     }
 
-    @Test(priority = 9, description = "Verify creating book with null/missing title")
+    @Test(priority = 9, description = "Verify creating book with null/missing title", groups = "known-issue")
     @Story("Create Book")
     @Severity(SeverityLevel.NORMAL)
     @Description("Test to verify POST /api/v1/Books with null title (field omitted from JSON) should return 400")
@@ -224,7 +224,7 @@ public class BooksApiTest {
         log.info("Tested creating book with null/missing title field. Expected: 400, Actual: {}", response.getStatusCode());
     }
 
-    @Test(priority = 10, description = "Verify creating book with empty string title")
+    @Test(priority = 10, description = "Verify creating book with empty string title", groups = "known-issue")
     @Story("Create Book")
     @Severity(SeverityLevel.NORMAL)
     @Description("Test to verify POST /api/v1/Books with empty string title should return 400")
@@ -332,7 +332,7 @@ public class BooksApiTest {
         log.info("Tested creating book with null publishDate. Expected: 400, Actual: {}", response.getStatusCode());
     }
 
-    @Test(priority = 16, description = "Verify creating book with negative page count")
+    @Test(priority = 16, description = "Verify creating book with negative page count", groups = "known-issue")
     @Story("Create Book")
     @Severity(SeverityLevel.NORMAL)
     @Description("Test to verify POST /api/v1/Books with negative page count should return 400")
@@ -369,7 +369,7 @@ public class BooksApiTest {
         log.info("Tested creating book with zero page count, Status Code: {}", response.getStatusCode());
     }
 
-    @Test(priority = 18, description = "Verify creating book with duplicate ID")
+    @Test(priority = 18, description = "Verify creating book with duplicate ID", groups = "known-issue")
     @Story("Create Book")
     @Severity(SeverityLevel.NORMAL)
     @Description("Test to verify POST /api/v1/Books with duplicate ID should return 409 or 400")
@@ -433,7 +433,7 @@ public class BooksApiTest {
         log.info("Tested creating book with very long title (1000 chars), Status Code: {}", response.getStatusCode());
     }
 
-    @Test(priority = 21, description = "Verify updating non-existent book")
+    @Test(priority = 21, description = "Verify updating non-existent book", groups = "known-issue")
     @Story("Update Book")
     @Severity(SeverityLevel.NORMAL)
     @Description("Test to verify PUT /api/v1/Books/{id} with non-existent ID should return 404")
@@ -451,7 +451,7 @@ public class BooksApiTest {
         log.info("Tested updating non-existent book ID: {}. Expected: 404, Actual: {}", nonExistentId, response.getStatusCode());
     }
 
-    @Test(priority = 22, description = "Verify updating book with mismatched ID")
+    @Test(priority = 22, description = "Verify updating book with mismatched ID", groups = "known-issue")
     @Story("Update Book")
     @Severity(SeverityLevel.NORMAL)
     @Description("Test to verify PUT /api/v1/Books/{id} when path ID doesn't match body ID should return 400")
@@ -472,7 +472,7 @@ public class BooksApiTest {
                 pathId, bodyId, response.getStatusCode());
     }
 
-    @Test(priority = 23, description = "Verify deleting non-existent book")
+    @Test(priority = 23, description = "Verify deleting non-existent book", groups = "known-issue")
     @Story("Delete Book")
     @Severity(SeverityLevel.NORMAL)
     @Description("Test to verify DELETE /api/v1/Books/{id} with non-existent ID should return 404")
@@ -489,7 +489,7 @@ public class BooksApiTest {
         log.info("Tested deleting non-existent book ID: {}. Expected: 404, Actual: {}", nonExistentId, response.getStatusCode());
     }
 
-    @Test(priority = 24, description = "Verify deleting book with negative ID")
+    @Test(priority = 24, description = "Verify deleting book with negative ID", groups = "known-issue")
     @Story("Delete Book")
     @Severity(SeverityLevel.NORMAL)
     @Description("Test to verify DELETE /api/v1/Books/{id} with negative ID should return 404")

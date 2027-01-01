@@ -40,7 +40,6 @@ jobs:
             -e BASE_URL=${{ env.BASE_URL }} \
             -e API_VERSION=${{ env.API_VERSION }} \
             ${{ env.DOCKER_IMAGE }}:latest
-        continue-on-error: true
 
       - name: Copy test results from container
         if: always()
@@ -75,7 +74,7 @@ jobs:
           keep_reports: 20
 
       - name: Deploy Allure Report to GitHub Pages
-        if: always()
+        if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -99,6 +98,39 @@ jobs:
         if: always()
         run: |
           docker images ${{ env.DOCKER_IMAGE }} --format "{{.ID}}" | tail -n +6 | xargs -r docker rmi || true
+
+  known-issues:
+    name: Known API issues (expected to fail)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t ${{ env.DOCKER_IMAGE }}:latest .
+
+      # These tests document bugs in FakeRestAPI, so their failures do not fail the build
+      - name: Run known-issue tests
+        run: |
+          docker run --name known-issues \
+            -e BASE_URL=${{ env.BASE_URL }} \
+            -e API_VERSION=${{ env.API_VERSION }} \
+            -e SUITE_FILE=testng-known-issues.xml \
+            ${{ env.DOCKER_IMAGE }}:latest
+        continue-on-error: true
+
+      - name: Copy test results from container
+        if: always()
+        run: docker cp known-issues:/app/target/surefire-reports ./known-issues-report
+
+      - name: Upload known-issue report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: known-issues-report
+          path: known-issues-report/
+          retention-days: 30
 
   docker-publish:
     name: Publish Docker Image
